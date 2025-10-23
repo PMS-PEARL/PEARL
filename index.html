@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>PEARL SYSTEM - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Background Shapes -->
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="container" id="login-page">
+        <h2 class="login-title" data-key="loginTitle">Welcome To PEARL</h2>
+        <p class="login-subtitle">Permission Examination Access & Record Login</p>
+        <form id="login-form">
+            <div class="form-group">
+                <label class="form-label" for="username">Email</label>
+                <input type="email" id="username" class="form-control" placeholder="Email" required>
+                <i class="fas fa-envelope form-icon"></i>
+                <div class="error-message" id="username-error" data-key="usernameError">Please enter your email</div>
+            </div>
+            <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div style="position:relative;">
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+            <button type="button" class="eye-btn" tabindex="-1" aria-label="Show password" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); background:none; border:none; color:#aaa; cursor:pointer; font-size:18px; z-index:2;"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="error-message" id="password-error" data-key="passwordError">Please enter your password</div>
+        <div class="error-message" id="login-error" data-key="loginError">Invalid email or password. <a href="#"
+            id="forgot-password-link" data-key="forgotPassword">Forgot password?</a></div>
+            </div>
+            <button type="submit" class="btn btn-login" data-key="loginButton">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </button>
+
+            <div class="toggle-form">
+                <span data-key="noAccount">Don't have an account?</span> <a id="show-register"
+                    data-key="registerHere">Register here</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Register Page -->
+    <div class="container" id="register-page" style="display: none;">
+        <h2 class="login-title" data-key="registerTitle">Create Account</h2>
+        <p class="login-subtitle">Join PEARL System today</p>
+        <form id="register-form">
+            <div class="form-group">
+                <label class="form-label" for="reg-username">Username</label>
+                <input type="text" id="reg-username" class="form-control" placeholder="Name" required>
+                <i class="fas fa-user form-icon"></i>
+                <div class="error-message" id="reg-username-error" data-key="usernameError">Username must be at least 3
+                    characters</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-email">Email</label>
+                <input type="email" id="reg-email" class="form-control" placeholder="Enter your email" required>
+                <i class="fas fa-envelope form-icon"></i>
+                <div class="error-message" id="reg-email-error" data-key="emailError">Please enter a valid email</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-password">Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="reg-password" class="form-control" placeholder="Create a password" required>
+                    <button type="button" class="eye-btn" tabindex="-1" aria-label="Show password" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); background:none; border:none; color:#aaa; cursor:pointer; font-size:18px; z-index:2;"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="error-message" id="reg-password-error" data-key="passwordError">Password must be at least 6
+                    characters</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reg-confirm-password">Confirm Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="reg-confirm-password" class="form-control"
+                        placeholder="Confirm your password" required>
+                    <button type="button" class="eye-btn" tabindex="-1" aria-label="Show password" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); background:none; border:none; color:#aaa; cursor:pointer; font-size:18px; z-index:2;"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="error-message" id="reg-confirm-password-error" data-key="confirmPasswordError">Passwords do
+                    not match</div>
+            </div>
+            <!-- PERUBAHAN: Department field telah dibuang -->
+            <button type="submit" class="btn btn-register" data-key="registerButton">
+                <i class="fas fa-user-plus"></i>
+                <span>Register</span>
+            </button>
+
+            <div class="toggle-form">
+                <span data-key="haveAccount">Already have an account?</span> <a id="show-login"
+                    data-key="loginHere">Login here</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Forgot Password Page -->
+    <div class="container" id="forgot-password-page" style="display: none;">
+        <h2 class="login-title" data-key="resetPasswordTitle">Reset Password</h2>
+        <p class="login-subtitle">Recover your account</p>
+        <form id="forgot-password-form">
+            <div class="form-group">
+                <label class="form-label" for="reset-username">Username</label>
+                <input type="text" id="reset-username" class="form-control" placeholder="Enter your username" required>
+                <i class="fas fa-user form-icon"></i>
+                <div class="error-message" id="reset-username-error" data-key="usernameError">Please enter your username
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="reset-email">Email</label>
+                <input type="email" id="reset-email" class="form-control" placeholder="Enter your email" required>
+                <i class="fas fa-envelope form-icon"></i>
+                <div class="error-message" id="reset-email-error" data-key="emailError">Please enter your email</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="new-password">New Password</label>
+                <input type="password" id="new-password" class="form-control" placeholder="Enter new password" required>
+                <i class="fas fa-lock form-icon"></i>
+                <div class="error-message" id="new-password-error" data-key="passwordError">Password must be at least 6
+                    characters</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="confirm-new-password">Confirm New Password</label>
+                <input type="password" id="confirm-new-password" class="form-control" placeholder="Confirm new password"
+                    required>
+                <i class="fas fa-lock form-icon"></i>
+                <div class="error-message" id="confirm-new-password-error" data-key="confirmPasswordError">Passwords do
+                    not match</div>
+            </div>
+            <button type="submit" class="btn btn-login" data-key="resetPasswordButton">
+                <i class="fas fa-key"></i>
+                <span>Reset Password</span>
+            </button>
+
+            <div class="toggle-form">
+                <span data-key="rememberPassword">Remember your password?</span> <a id="show-login-from-forgot"
+                    data-key="loginHere">Login here</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Laporan Page -->
+    <div id="laporan-page">
+        <div class="container-large">
+            <!-- Menu Button -->
+            <button class="menu-button" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Filter Button -->
+            <button class="filter-btn" id="filter-toggle">
+                <i class="fas fa-filter"></i>
+                <span data-key="filterButton">Filter</span>
+            </button>
+
+            <h1 class="system-title">PEARL SYSTEM</h1>
+            <p class="system-subtitle">Permission Examination Access & Record Login</p>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title" data-key="dailyRecord">Daily Record</h2>
+                    <div class="table-controls">
+                        <button id="refresh-btn">
+                            <i class="fas fa-sync-alt"></i>
+                            <span data-key="refreshButton">Refresh</span>
+                        </button>
+                        <button id="export-btn">
+                            <i class="fas fa-download"></i>
+                            <span data-key="exportButton">Export</span>
+                        </button>
+                    </div>
+                </div>
+
+                <table class="laporan-table">
+                    <thead>
+                        <tr>
+                            <th data-key="idHeader">ID</th>
+                            <th data-key="weekHeader">Date</th>
+                            <th data-key="deptIdHeader">ID Department</th>
+                            <th data-key="timeInHeader">Time In</th>
+                            <th data-key="timeOutHeader">Time Out</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data akan diisi dari database Node-RED + MySQL, pastikan hanya bulan dan minggu dipaparkan untuk tarikh -->
+                    </tbody>
+                </table>
+
+                <!-- Empty State - akan ditunjukkan jika tiada data -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <i class="fas fa-database"></i>
+                    <p data-key="noRecords">No records found</p>
+                    <p data-key="dataWillLoad">Data will be loaded from database when available</p>
+                </div>
+
+                <!-- Loading State - akan ditunjukkan semasa memuat data -->
+                <div class="loading-state" id="loading-state" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p data-key="loadingData">Loading data from database...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tetapan Page -->
+    <div id="tetapan-page">
+        <div class="container-medium">
+            <!-- Menu Button -->
+            <button class="menu-button" id="menu-toggle-tetapan">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Back Button -->
+            <button class="back-btn" id="back-to-home-tetapan">
+                <i class="fas fa-arrow-left"></i>
+                <span data-key="backButton">Back</span>
+            </button>
+
+            <h1 class="system-title">PEARL SYSTEM</h1>
+            <p class="system-subtitle">Permission Examination Access & Record Login</p>
+
+            <p class="welcome-message" data-key="adminSettings">Admin Setting</p>
+
+            <div class="tetapan-container">
+                <!-- Admin-only content will be shown here if user is admin -->
+                <div id="admin-content">
+                    <div class="tetapan-section">
+                        <h3 class="tetapan-section-title">
+                            <i class="fas fa-language"></i>
+                            <span data-key="languageSettings">Language Settings</span>
+                        </h3>
+                        <form class="tetapan-form" id="language-form">
+                            <div class="form-row">
+                                <label for="language-select" data-key="selectLanguage">Select Language:</label>
+                                <select id="language-select" class="filter-input">
+                                    <option value="ms">Bahasa Malaysia</option>
+                                    <option value="en">English</option>
+                                    <option value="zh">中文 (Chinese)</option>
+                                    <option value="ta">தமிழ் (Tamil)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="tetapan-btn" data-key="changeLanguage">
+                                <i class="fas fa-globe"></i>
+                                <span>Change Language</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tetapan-section">
+                        <h3 class="tetapan-section-title">
+                            <i class="fas fa-key"></i>
+                            <span data-key="changePassword">Change Password</span>
+                        </h3>
+                        <form class="tetapan-form" id="change-password-form">
+                            <div class="form-row">
+                                <label for="current-password" data-key="currentPassword">Current Password:</label>
+                                <div style="position:relative;">
+                                    <input type="password" id="current-password" class="filter-input" required>
+                                    <button type="button" class="eye-btn" tabindex="-1" aria-label="Show password" style="position:absolute; right:15px; top:50%; transform:translateY(-50%); background:none; border:none; color:#aaa; cursor:pointer; font-size:18px; z-index:2;"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <label for="new-password" data-key="newPassword">New Password:</label>
+                                <div style="position:relative;">
+                                    <input type="password" id="new-password" class="filter-input" required>
+                                    <button type="button" class="eye-btn" tabindex="-1" aria-label="Show password" style="position:absolute; right:15px; top:50%; transform:translateY(-50%); background:none; border:none; color:#aaa; cursor:pointer; font-size:18px; z-index:2;"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <label for="confirm-password" data-key="confirmPassword">Confirm New Password:</label>
+                                <div style="position:relative;">
+                                    <input type="password" id="confirm-password" class="filter-input" required>
+                                    <button type="button" class="eye-btn" tabindex="-1" aria-label="Show password" style="position:absolute; right:15px; top:50%; transform:translateY(-50%); background:none; border:none; color:#aaa; cursor:pointer; font-size:18px; z-index:2;"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <button type="submit" class="tetapan-btn" data-key="changePasswordButton">
+                                <i class="fas fa-lock"></i>
+                                <span>Change Password</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tetapan-section">
+                        <h3 class="tetapan-section-title">
+                            <i class="fas fa-user-plus"></i>
+                            <span data-key="addNewUser">Add New User</span>
+                        </h3>
+                        <form class="tetapan-form" id="add-user-form">
+                            <div class="form-row">
+                                <label for="new-username" data-key="newUsername">New Username:</label>
+                                <input type="text" id="new-username" class="filter-input" placeholder="Name" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="new-user-password" data-key="password">Password:</label>
+                                <div style="position:relative;">
+                                    <input type="password" id="new-user-password" class="filter-input" required>
+                                    <button type="button" class="eye-btn" tabindex="-1" aria-label="Show password" style="position:absolute; right:15px; top:50%; transform:translateY(-50%); background:none; border:none; color:#aaa; cursor:pointer; font-size:18px; z-index:2;"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <label for="user-role" data-key="role">Role:</label>
+                                <select id="user-role" class="filter-input">
+                                    <option value="admin">Admin</option>
+                                    <option value="user">User</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="tetapan-btn" data-key="addUserButton">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add User</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tetapan-section">
+                        <h3 class="tetapan-section-title">
+                            <i class="fas fa-users"></i>
+                            <span data-key="userList">User List</span>
+                        </h3>
+                        <div class="user-list" id="user-list">
+                            <!-- Senarai pengguna akan dimasukkan di sini melalui JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Access denied message for non-admin users -->
+                <div class="access-denied" id="access-denied" style="display: none;">
+                    <i class="fas fa-lock"></i>
+                    <h3>Access Denied</h3>
+                    <p>You don't have permission to access the admin settings. Only administrators can view this page.
+                    </p>
+                    <button class="tetapan-btn" id="go-back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Go Back</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bantuan Page -->
+    <div id="bantuan-page">
+        <div class="container-medium">
+            <!-- Menu Button -->
+            <button class="menu-button" id="menu-toggle-bantuan">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Back Button -->
+            <button class="back-btn" id="back-to-home-bantuan">
+                <i class="fas fa-arrow-left"></i>
+                <span data-key="backButton">Back</span>
+            </button>
+
+            <h1 class="system-title">PEARL SYSTEM</h1>
+            <p class="system-subtitle">Permission Examination Access & Record Login</p>
+
+            <p class="welcome-message" data-key="helpSupport">Help & Support</p>
+
+            <div class="tetapan-container">
+                <div class="tetapan-section">
+                    <h3 class="tetapan-section-title">
+                        <i class="fas fa-question-circle"></i>
+                        <span data-key="faq">Frequently Asked Question (FAQ)</span>
+                    </h3>
+                    <div style="color: white; text-align: left;">
+                        <p><strong data-key="faq1q">Q: How to login into system?</strong></p>
+                        <p data-key="faq1a">A: Use email and password that was given by \.</p>
+
+                        <p><strong data-key="faq2q">Q: How to filtering report data?</strong></p>
+                        <p data-key="faq2a">A: Click button "Filter" at the right top of the report page.</p>
+
+                        <p><strong data-key="faq3q">Q: How to add new user?</strong></p>
+                        <p data-key="faq3a">A: Go to setting > Add new user.</p>
+                    </div>
+                </div>
+
+                <div class="tetapan-section">
+                    <h3 class="tetapan-section-title">
+                        <i class="fas fa-headset"></i>
+                        <span data-key="contactUs">Reach us to get more information</span>
+                    </h3>
+                    <div style="color: white; text-align: left;">
+                        <p><strong data-key="supportLine">Support Line:</strong> 018-325 0248 / 011-5415 2069 / 017-783
+                            6904</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Panel -->
+    <div class="filter-panel" id="filter-panel">
+        <div class="filter-header">
+            <h3 class="filter-title" data-key="filterTitle">Filter</h3>
+            <button class="close-filter" id="close-filter">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-label" data-key="dateLabel">Tarikh</label>
+            <div class="date-range-picker">
+                <div class="date-input-group">
+                    <label for="filter-from-week" data-key="fromLabel">Minggu (WW):</label>
+                    <select id="filter-from-week" class="filter-input">
+                        <option value="">Pilih Minggu</option>
+                        <option value="1/1">01</option>
+                        <option value="2/1">02</option>
+                        <option value="3/1">03</option>
+                        <option value="4/1">04</option>
+                        <option value="5/1">05</option>
+                        <option value="1/2">06</option>
+                        <option value="2/2">07</option>
+                        <option value="3/2">08</option>
+                        <option value="4/2">09</option>
+                        <option value="5/2">10</option>
+                        <option value="5/2">11</option>
+                        <option value="5/2">12</option>
+                        <option value="5/2">13</option>
+                        <option value="5/2">14</option>
+                        <!-- Add more weeks as needed -->
+                    </select>
+                </div>
+                <div class="date-input-group">
+                    <label for="filter-to-week" data-key="toLabel">Bulan (MM):</label>
+                    <select id="filter-to-week" class="filter-input">
+                        <option value="">Pilih Bulan</option>
+                        <option value="01">01</option>
+                        <option value="02">02</option>
+                        <option value="03">03</option>
+                        <option value="04">04</option>
+                        <option value="05">05</option>
+                        <option value="06">06</option>
+                        <option value="07">07</option>
+                        <option value="08">08</option>
+                        <option value="09">09</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <!-- Add more months as needed -->
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-label" data-key="timeLabel">Masa</label>
+            <div class="time-range">
+                <input type="time" id="start-time" class="filter-input">
+                <span>-</span>
+                <input type="time" id="end-time" class="filter-input">
+            </div>
+        </div>
+
+        <!-- PERUBAHAN: Filter department telah dibuang -->
+        <div class="filter-actions">
+            <button class="reset-filter" id="reset-filter">
+                <i class="fas fa-undo"></i>
+                <span data-key="resetButton">Reset</span>
+            </button>
+            <button class="apply-filter" id="apply-filter">
+                <i class="fas fa-check"></i>
+                <span data-key="applyButton">Apply</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <ul>
+            <!-- PERUBAHAN: Home link telah dibuang -->
+            <li><a href="#" id="laporan-link"><i class="fas fa-chart-bar"></i> <span data-key="report">Report</span></a>
+            </li>
+            <li><a href="#" id="tetapan-link"><i class="fas fa-cog"></i> <span data-key="setting">Setting</span></a>
+            </li>
+            <li><a href="#" id="bantuan-link"><i class="fas fa-question-circle"></i> <span
+                        data-key="help">Help</span></a></li>
+            <li><a href="#" id="logout-link-sidebar"><i class="fas fa-sign-out-alt"></i> <span
+                        data-key="logout">LogOut</span></a></li>
+        </ul>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="function.js"></script>
+</body>
+
+</html>
